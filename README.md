@@ -1,4 +1,4 @@
-# AI Visibility and Claim-Verifiability Tracker for Consumer Skincare Brands
+# AI Visibility and Claim Tracker for Consumer Skincare Brands
 
 **MKT 7970-02 MS Marketing Capstone | Wright State University**
 Aeshani Kumar | December 2026
