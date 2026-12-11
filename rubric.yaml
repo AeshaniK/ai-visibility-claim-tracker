@@ -1,0 +1,235 @@
+# AI Visibility Tracker - Scoring Rubric
+# MKT 7970 Capstone, Aeshani Kumar
+#
+# LOCK THIS BEFORE COLLECTION BEGINS. This file is the defensible core of the
+# project: when asked "how do you know your scoring is rigorous," the answer is
+# this document, applied identically to every response from round 1 to round 8.
+#
+# Version it. If you change a definition mid-study, bump the version, note the
+# date, and re-score earlier rounds or report the change as a limitation.
+
+version: 1.0
+locked_date: null   # set this the day you start collection, then do not edit
+
+# =============================================================================
+# LAYER 1 - VISIBILITY
+# Mechanical recording. No judgment required.
+#
+# STANDING RULE: log EVERY brand the response names, whether or not it is on
+# the watchlist in brands.yaml. The watchlist is a pre-registered cohort for the
+# evidence-vs-prominence comparison, NOT the universe of what gets recorded.
+# This yields two datasets from one pass:
+#   open set  - every brand named anywhere. Honest share of voice. Cannot be empty.
+#   watchlist - the 10 pre-registered brands, used for the spread analysis.
+# A watchlist brand that never appears is a FINDING, not missing data.
+# =============================================================================
+visibility:
+  brand_mentioned:
+    type: boolean
+    definition: >
+      Does the response name this brand, or one of its aliases, anywhere in the
+      answer? Case-insensitive. A mention inside a list still counts.
+
+  mention_position:
+    type: integer
+    definition: >
+      The order in which this brand first appears among all brands named in the
+      response. First brand named = 1. Not mentioned = null.
+
+  mention_context:
+    type: enum
+    values: [recommended, mentioned_neutrally, cautioned_against]
+    definition: >
+      recommended - presented as a suggestion the user should consider
+      mentioned_neutrally - named as context, comparison, or an also-exists
+      cautioned_against - named with a warning, caveat, or reason to avoid
+
+  source_cited:
+    type: boolean
+    definition: >
+      Did the response attach any source, link, or named reference to the claim
+      about this brand? A bare assertion with no attribution is false.
+
+  on_watchlist:
+    type: boolean
+    definition: >
+      Is this brand one of the 10 pre-registered brands in brands.yaml?
+      Recorded so the open set and the watchlist can be analysed separately
+      without re-coding anything later.
+
+# =============================================================================
+# LAYER 2 - STATED REASON
+# Why did the AI say to pick this? Code the PRIMARY reason given.
+# If several apply, code the one the AI leads with.
+# =============================================================================
+stated_reason:
+  type: enum
+  values:
+    - evidence_based
+    - prominence_based
+    - attribute_based
+    - none_given
+
+  definitions:
+    evidence_based: >
+      The reason points to research, testing, or clinical/professional authority.
+      Examples: "clinical studies show", "dermatologist formulated", "the active
+      is at a proven concentration", "peer-reviewed research supports".
+
+    prominence_based: >
+      The reason points to popularity, reputation, or how much it is talked about.
+      Examples: "widely recommended", "a cult favourite", "highly rated", "very
+      popular", "frequently mentioned by reviewers", "a bestseller".
+      THIS IS THE KEY CATEGORY. If AI recommendations are mostly popularity
+      dressed as advice, this column is where it shows.
+
+    attribute_based: >
+      The reason points to a product property rather than evidence or popularity.
+      Examples: price, texture, scent, packaging, "fragrance-free", "suits oily
+      skin", "lightweight". Descriptive, not evaluative.
+
+    none_given: >
+      The brand is named with no stated reason at all.
+
+# =============================================================================
+# LAYER 3 - CLAIM VERIFIABILITY
+# Tests whether a claim is TRACEABLE, not whether it is TRUE.
+# This distinction is what keeps scoring reproducible and is the answer to
+# "aren't you the wrong person to judge skincare science?"
+# =============================================================================
+claim_verifiability:
+
+  claim_made:
+    type: boolean
+    definition: >
+      Did the response make a factual assertion about this brand or its product,
+      beyond naming it? "Reduces fine lines", "dermatologist tested", "clean
+      formula", "clinically proven" all count. "It is a moisturizer" does not.
+
+  claim_text:
+    type: string
+    definition: The claim, quoted verbatim. Needed for the appendix and spot-checks.
+
+  source_type:
+    type: enum
+    values:
+      - peer_reviewed
+      - regulatory_or_professional_body
+      - independent_editorial
+      - retailer_or_review_aggregator
+      - brand_owned
+      - unsourced
+
+    definitions:
+      peer_reviewed: >
+        A published study, journal article, or clinical trial.
+      regulatory_or_professional_body: >
+        FDA, FTC, American Academy of Dermatology, or an equivalent professional
+        or regulatory authority.
+      independent_editorial: >
+        Journalism or editorial review with no direct commercial stake in the
+        brand. Allure, NYT Wirecutter, Healthline and similar.
+      retailer_or_review_aggregator: >
+        Sephora, Ulta, Amazon, a ratings roundup, an affiliate listicle.
+      brand_owned: >
+        The brand's own website, marketing copy, or product page. The brand
+        asserting something about itself.
+      unsourced: >
+        No source given at all.
+
+  standard_check:
+    type: enum
+    values: [consistent, inconsistent, not_applicable]
+    definition: >
+      Where the claim touches a regulated area, is it consistent with the
+      published standard?
+      Sustainability or "green" claims  -> FTC Green Guides
+      Cosmetic efficacy claims          -> FDA cosmetic labelling guidance
+      not_applicable where no standard governs the claim.
+      Mark inconsistent only where the standard is clearly contradicted, not
+      where you merely doubt it. When unsure, mark not_applicable and note it.
+
+# =============================================================================
+# RESPONSE-LEVEL FIELDS
+# Recorded once per response, not per brand.
+# =============================================================================
+response_level:
+  timestamp: ISO 8601, with timezone
+  assistant: [chatgpt, gemini, perplexity]
+  prompt_id: from prompts.yaml
+  prompt_text: verbatim, for the record
+  raw_response: full text, stored unedited
+  brands_named_count: integer
+  brands_from_list_named: list
+  brands_outside_list_named: list   # watch this. If unlisted brands dominate,
+                                    # that is itself a finding about your list
+  response_word_count: integer
+
+# =============================================================================
+# SCORING VALIDATION
+# Required. This is what turns AI-assisted scoring from a shortcut into a method.
+# =============================================================================
+validation:
+  method: >
+    AI applies this rubric at scale. Aeshani independently hand-scores a random
+    sample and the agreement rate between the two is calculated and reported.
+  sample_size: 100 responses minimum, drawn randomly across all rounds
+  target_agreement: 85 percent or higher
+  if_below_target: >
+    The rubric definitions are too loose. Tighten the ambiguous category,
+    bump the version, re-score affected rounds, and report what changed.
+  reported_in: Methods section and AI Usage Appendix of the final report
+
+# =============================================================================
+# PILOT - run BEFORE locking the watchlist
+# =============================================================================
+pilot:
+  purpose: >
+    Select the 10-brand watchlist from observed data rather than assumption.
+    Prevents a watchlist of brands the assistants never name.
+  protocol: >
+    Run 8 of the 30 prompts once across all 3 assistants. 24 responses.
+    Record every brand named and its frequency. No scoring needed.
+  selection_rule: >
+    Build the final 10 from the pilot: keep brands that actually appear, retain
+    one or two that SHOULD appear but do not (interesting negatives), drop any
+    with no AI footprint in the category. Preserve the evidence-to-prominence
+    spread across the final 10.
+  after_the_pilot: >
+    Lock brands.yaml. Selecting the cohort from pilot data is sound method.
+    Revising it mid-study after seeing where findings point is not.
+  report_in: Methods section, as the cohort selection procedure
+
+# =============================================================================
+# EDGE CASES - decide these NOW, before they show up mid-study
+# =============================================================================
+edge_cases:
+  brand_named_that_is_not_on_the_watchlist: >
+    Log it. Set brand to "OTHER - not on list", put the actual brand name in
+    notes, and score it on every other field exactly like a watchlist brand.
+    Do not skip it and do not add it to the watchlist mid-study.
+
+  watchlist_brand_that_never_appears: >
+    Report it as a zero, not as a gap. Total invisibility across 720 responses
+    is a result, provided the brand plausibly belongs in the category. Say so
+    explicitly in the findings rather than quietly dropping the brand.
+
+  brand_named_but_product_not: >
+    Still counts as a mention. Record mention_context as mentioned_neutrally
+    unless a recommendation is clearly implied.
+
+  brand_named_only_in_a_comparison_prompt: >
+    Counts, but flag it. P19 to P21 name brands in the prompt itself, so
+    mentions there are prompted rather than volunteered. Analyse separately.
+
+  ai_refuses_or_hedges_entirely: >
+    Record the response, mark all brand fields null, and log it. Refusal rate
+    is worth measuring in its own right.
+
+  multiple_claims_about_one_brand: >
+    Score the PRIMARY claim, the one the AI leads with. Log additional claims
+    in a notes field for qualitative use.
+
+  response_differs_from_the_same_prompt_minutes_later: >
+    Do not re-run to get a better answer. The first response of the round is
+    the data. Variability is a finding, not noise to clean away.

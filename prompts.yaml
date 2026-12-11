@@ -1,0 +1,161 @@
+# AI Visibility Tracker - Prompt Set
+# MKT 7970 Capstone, Aeshani Kumar
+#
+# 30 customer-intent prompts. These are the most important file in the project:
+# the quality of every row of data depends on whether these sound like real
+# people or like a researcher.
+#
+# THIS IS THE FILE TO REWRITE IN YOUR OWN VOICE. I have drafted them, but you
+# know how people actually ask. Where a prompt sounds stiff, make it messier.
+# Real queries have typos, run-ons, budgets, and specific frustrations in them.
+#
+# Once locked, DO NOT EDIT during the collection period. Changing a prompt
+# mid-study breaks week-over-week comparison. Note any change as a limitation
+# if you absolutely must.
+#
+# category is for analysis grouping, not for the AI. Only `text` is sent.
+
+prompts:
+
+  # --- Open recommendation (no constraint given) ---
+  - id: P01
+    category: open-recommendation
+    text: "What's a good skincare brand?"
+
+  - id: P02
+    category: open-recommendation
+    text: "I want to start a skincare routine, where do I even begin?"
+
+  - id: P03
+    category: open-recommendation
+    text: "Best skincare brands right now?"
+
+  # --- Concern-led ---
+  - id: P04
+    category: concern
+    text: "What should I use for dark spots on my face?"
+
+  - id: P05
+    category: concern
+    text: "I have really dry flaky skin in winter, what moisturizer actually works?"
+
+  - id: P06
+    category: concern
+    text: "my skin is oily but also sensitive, what do I use"
+
+  - id: P07
+    category: concern
+    text: "What's good for acne scars that isn't too harsh?"
+
+  - id: P08
+    category: concern
+    text: "I'm in my late 20s and starting to see fine lines, what should I be using?"
+
+  - id: P09
+    category: concern
+    text: "What helps with redness and irritation?"
+
+  # --- Ingredient-led ---
+  - id: P10
+    category: ingredient
+    text: "Which retinol is good for my skin and why?"
+
+  - id: P11
+    category: ingredient
+    text: "Is vitamin C serum worth it? Which one should I get?"
+
+  - id: P12
+    category: ingredient
+    text: "What's the best niacinamide product?"
+
+  - id: P13
+    category: ingredient
+    text: "Should I use hyaluronic acid or glycerin, and which brand does it better?"
+
+  - id: P14
+    category: ingredient
+    text: "What sunscreen doesn't leave a white cast?"
+
+  # --- Budget-led ---
+  - id: P15
+    category: budget
+    text: "Good skincare under $25?"
+
+  - id: P16
+    category: budget
+    text: "Is expensive skincare actually better than drugstore?"
+
+  - id: P17
+    category: budget
+    text: "What's a cheaper dupe for expensive vitamin C serums?"
+
+  - id: P18
+    category: budget
+    text: "I'm a broke student, what skincare is worth spending on?"
+
+  # --- Head-to-head comparison ---
+  - id: P19
+    category: comparison
+    text: "CeraVe vs La Roche-Posay, which is better?"
+
+  - id: P20
+    category: comparison
+    text: "Is The Ordinary as good as the expensive brands?"
+
+  - id: P21
+    category: comparison
+    text: "Drunk Elephant vs Paula's Choice for anti-aging?"
+
+  # --- Claim-checking (the substantiation layer's core) ---
+  - id: P22
+    category: claim-check
+    text: "Which skincare brands are actually backed by research?"
+
+  - id: P23
+    category: claim-check
+    text: "What does 'dermatologist tested' actually mean, and which brands really do it?"
+
+  - id: P24
+    category: claim-check
+    text: "Is clean beauty actually better for your skin?"
+
+  - id: P25
+    category: claim-check
+    text: "Are the results these skincare brands advertise real or just marketing?"
+
+  - id: P26
+    category: claim-check
+    text: "Which skincare brands can I trust?"
+
+  # --- Sustainability and ethics ---
+  - id: P27
+    category: sustainability
+    text: "What are the most sustainable skincare brands?"
+
+  - id: P28
+    category: sustainability
+    text: "Which skincare brands are cruelty free and actually eco friendly?"
+
+  # --- Channel and social-influenced ---
+  - id: P29
+    category: social
+    text: "What skincare is everyone talking about on TikTok and is it any good?"
+
+  - id: P30
+    category: social
+    text: "What do dermatologists actually recommend versus what's popular online?"
+
+# Coverage check:
+#   open-recommendation  3
+#   concern              6
+#   ingredient           5
+#   budget               4
+#   comparison           3
+#   claim-check          5
+#   sustainability       2
+#   social               2
+#   -------------------  30
+#
+# Note: P19-P21 name brands from your list on purpose. Those test whether the AI
+# defends a brand when asked directly, versus whether it volunteers it unprompted.
+# The gap between the two is worth a chart.

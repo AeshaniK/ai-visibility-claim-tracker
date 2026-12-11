@@ -1,0 +1,72 @@
+# AI Visibility Tracker - Brand List
+# MKT 7970 Capstone, Aeshani Kumar
+#
+# 10 competing consumer skincare brands, chosen for SPREAD rather than size.
+# The point of the spread: some of these brands lead with evidence, some lead
+# with marketing. If the finding is "AI rewards prominence over substantiation,"
+# this list is what lets you prove it.
+#
+# THIS IS A WATCHLIST, NOT THE UNIVERSE. Every brand an AI names gets logged,
+# on this list or not. These 10 are the pre-registered cohort used for the
+# evidence-vs-prominence comparison. A brand here that never appears is a
+# finding, not missing data.
+#
+# DO NOT LOCK THIS UNTIL THE PILOT IS DONE. Run 8 prompts across 3 assistants,
+# record every brand named, then rebuild this list from what actually appeared.
+# Selecting the cohort from pilot data is sound method; revising it mid-study is not.
+#
+# Edit freely. Keep the count at 10 and keep at least two brands in each
+# positioning group, or the comparison loses its shape.
+#
+# aliases: other names the AI might use for the same brand. Used for matching,
+# so a mention of "The Ordinary by DECIEM" still counts. Add any you spot.
+
+brands:
+  - name: CeraVe
+    positioning: mass-market, dermatologist-recommended claim
+    aliases: [CeraVe Skincare]
+
+  - name: La Roche-Posay
+    positioning: dermatologist-led, pharmacy prestige
+    aliases: [La Roche Posay, LRP]
+
+  - name: The Ordinary
+    positioning: mass-market, ingredient-transparency claim
+    aliases: [The Ordinary by DECIEM, DECIEM]
+
+  - name: Paula's Choice
+    positioning: evidence-forward, research-led claim
+    aliases: [Paulas Choice, Paula's Choice Skincare]
+
+  - name: SkinCeuticals
+    positioning: clinical prestige, professional channel
+    aliases: [Skin Ceuticals]
+
+  - name: Drunk Elephant
+    positioning: prestige, "clean-clinical" hybrid claim
+    aliases: [DrunkElephant]
+
+  - name: Biossance
+    positioning: clean and sustainability-forward claim
+    aliases: []
+
+  - name: Youth To The People
+    positioning: clean, sustainability and ingredient-story claim
+    aliases: [YTTP, Youth to the People]
+
+  - name: Glow Recipe
+    positioning: social-media-built DTC, sensory and trend-forward
+    aliases: [GlowRecipe]
+
+  - name: Bubble
+    positioning: Gen-Z, social-built, mass retail distribution
+    aliases: [Bubble Skincare]
+
+# Positioning groups, for reference when you analyse:
+#   evidence-forward:   Paula's Choice, SkinCeuticals, La Roche-Posay
+#   mass-accessible:    CeraVe, The Ordinary, Bubble
+#   clean-positioned:   Biossance, Youth To The People, Drunk Elephant
+#   marketing-led:      Glow Recipe, Bubble, Drunk Elephant
+#
+# Note that some brands sit in two groups on purpose. That overlap is where
+# the interesting findings usually live.
