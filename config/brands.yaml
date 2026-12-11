@@ -54,9 +54,9 @@ brands:
     positioning: clean, sustainability and ingredient-story claim
     aliases: [YTTP, Youth to the People]
 
-  - name: Glow Recipe
-    positioning: social-media-built DTC, sensory and trend-forward
-    aliases: [GlowRecipe]
+  - name: Glossier
+    positioning: social-media-built DTC, community-driven
+    aliases: [Glossier Skincare]
 
   - name: Bubble
     positioning: Gen-Z, social-built, mass retail distribution
@@ -66,7 +66,7 @@ brands:
 #   evidence-forward:   Paula's Choice, SkinCeuticals, La Roche-Posay
 #   mass-accessible:    CeraVe, The Ordinary, Bubble
 #   clean-positioned:   Biossance, Youth To The People, Drunk Elephant
-#   marketing-led:      Glow Recipe, Bubble, Drunk Elephant
+#   social-media-built: Glossier, Bubble
 #
 # Note that some brands sit in two groups on purpose. That overlap is where
 # the interesting findings usually live.
